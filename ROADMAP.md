@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-18T06:23Z (test: pin main, ROOT, _strip_fences and status_line boundary behaviour, 9.118-9.121)
+Last updated: 2026-12-19T16:05Z (docs: site input table lists every action.yml input, 9.122)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1103,6 +1103,16 @@ it is why this repository's value right now is the plumbing rather than the find
   partial-read (`asked != read`) boundaries, `baseline` precedence over `changed`, and
   representative changed and unchanged dogfood postures. Production code, escaping, and the hidden
   state comment are unchanged. **Issue:** #249.
+- [x] **9.122** Make the site input table and the README example agree with `action.yml`. Done-when:
+  `site/index.html` spec table lists all twelve declared inputs in declaration order, adding the
+  five rows it lacked (`gauge-repo`, `title`, `update-on-no-change`, `output-format`, `mode`) each
+  with a requirement, a default and a description taken from `action.yml`;
+  `tests/test_docs_input_interface.py` imports `input_names` from `scripts/check_action.py`, asserts
+  the site rows equal the declared set and order, and asserts every name in the README `with:`
+  example is declared (a subset, not exhaustive), failing before the change naming the five missing
+  inputs. The issue text counted ten inputs and three missing rows; `action.yml` has since gained
+  `output-format` and `mode`, so the test and the table follow the file. Existing rows and the
+  README example are unchanged. Production code is unchanged. **Issue:** #120.
 
 ## 6. Gates
 
@@ -1169,7 +1179,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 122 | 123 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 123 | 124 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1178,6 +1188,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T16:05Z | Add the five missing inputs to the site spec table and a test that holds the table and the README example to the inputs action.yml declares | 9.122 |
 | 2026-12-18T06:23Z | Add focused boundary unit tests for `check_action.main` (#204), `lock_dev_requirements.ROOT` (#205), `render_report._strip_fences` (#239), and `render_report.status_line` (#249) across four stdlib-only test modules (`tests/test_scripts_check_actionpy_main.py`, `tests/test_scripts_lock_dev_requirementspy_root.py`, `tests/test_scripts_render_reportpy__strip_fences.py`, `tests/test_scripts_render_reportpy_status_line.py`), adding 33 test cases without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.118, 9.119, 9.120, 9.121 |
 | 2026-12-17T13:21Z | Add focused boundary unit tests for `render_report.encode_state` (#238) pinning empty and zero-budget inputs, the count and character budget edges, fingerprint ordering, hostile non-ASCII messages and `decode_state` round-trips, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.117 |
 | 2026-12-17T13:19Z | Add focused boundary unit tests for `render_report.split_accepted` (#237) pinning empty input, exact-`True` acceptance, ignored non-dict entries, cross-account and cross-rule fingerprint matching, duplicate handling and non-mutation plus a representative fixture split, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.116 |
