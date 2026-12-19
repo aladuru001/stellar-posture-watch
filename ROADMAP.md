@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-18T06:23Z (test: pin main, ROOT, _strip_fences and status_line boundary behaviour, 9.118-9.121)
+Last updated: 2026-12-19T16:04Z (docs: exit code table in ARCHITECTURE.md section 7, 9.123)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1103,6 +1103,15 @@ it is why this repository's value right now is the plumbing rather than the find
   partial-read (`asked != read`) boundaries, `baseline` precedence over `changed`, and
   representative changed and unchanged dogfood postures. Production code, escaping, and the hidden
   state comment are unchanged. **Issue:** #249.
+- [x] **9.123** Document the nonzero exits where the operator reads them. Done-when:
+  `ARCHITECTURE.md` section 7 gains a table keyed by exit code with exactly four rows (0, 1, 2, 3),
+  each naming the producing script or step (`validate_inputs.py`, `render_report.py`,
+  `sync_issue.py`, Gauge, the `Propagate` step), what the run shows and what to open next, placed
+  after the failure table and before section 8; `tests/test_docs_exit_codes.py` asserts the table
+  codes equal the four `action.yml` names in the `exit-code` output description, that every script
+  the table names exists under `scripts/`, and that code 0 is not described as a failure, failing
+  before the change because the table did not exist. The failure table, the README wording and the
+  stale case count at section 6 are unchanged. Production code is unchanged. **Issue:** #122.
 
 ## 6. Gates
 
@@ -1169,7 +1178,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 122 | 123 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 123 | 124 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1178,6 +1187,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T16:04Z | Add a table of the four exit codes to ARCHITECTURE.md section 7 and a test that holds it to the codes action.yml declares | 9.123 |
 | 2026-12-18T06:23Z | Add focused boundary unit tests for `check_action.main` (#204), `lock_dev_requirements.ROOT` (#205), `render_report._strip_fences` (#239), and `render_report.status_line` (#249) across four stdlib-only test modules (`tests/test_scripts_check_actionpy_main.py`, `tests/test_scripts_lock_dev_requirementspy_root.py`, `tests/test_scripts_render_reportpy__strip_fences.py`, `tests/test_scripts_render_reportpy_status_line.py`), adding 33 test cases without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.118, 9.119, 9.120, 9.121 |
 | 2026-12-17T13:21Z | Add focused boundary unit tests for `render_report.encode_state` (#238) pinning empty and zero-budget inputs, the count and character budget edges, fingerprint ordering, hostile non-ASCII messages and `decode_state` round-trips, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.117 |
 | 2026-12-17T13:19Z | Add focused boundary unit tests for `render_report.split_accepted` (#237) pinning empty input, exact-`True` acceptance, ignored non-dict entries, cross-account and cross-rule fingerprint matching, duplicate handling and non-mutation plus a representative fixture split, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.116 |
